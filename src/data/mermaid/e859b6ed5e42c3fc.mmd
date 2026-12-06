@@ -1,0 +1,11 @@
+%% alt: Four layers of checks a change made by Claude passes through before going public. The two git hook layers can be skipped with --no-verify
+flowchart LR
+  A[Claude runs command] --> B{"Claude Code hook<br/>guard-bash"}
+  B -->|pass| C[git commit]
+  C --> D{"git hook<br/>pre-commit secret scan"}
+  D -->|pass| E[git push]
+  E --> F{"git hook<br/>pre-push check:md"}
+  F -->|pass| G[GitHub]
+  G --> H{"CI<br/>check:md"}
+  C -.->|"--no-verify"| E
+  E -.->|"--no-verify"| G

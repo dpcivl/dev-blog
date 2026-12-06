@@ -1,0 +1,11 @@
+%% alt: Claude 가 실행한 변경이 공개되기까지 거치는 검사 네 겹. --no-verify 로 git hook 두 겹은 넘어갈 수 있다
+flowchart LR
+  A[Claude 가 명령 실행] --> B{"Claude Code hook<br/>guard-bash"}
+  B -->|통과| C[git commit]
+  C --> D{"git hook<br/>pre-commit 시크릿 검사"}
+  D -->|통과| E[git push]
+  E --> F{"git hook<br/>pre-push check:md"}
+  F -->|통과| G[GitHub]
+  G --> H{"CI<br/>check:md"}
+  C -.->|"--no-verify"| E
+  E -.->|"--no-verify"| G
